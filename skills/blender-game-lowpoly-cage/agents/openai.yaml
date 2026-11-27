@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 游戏低模与烘焙封套"
+  short_description: "面向游戏资产的低模拓扑、匹配 Cage、UV 与几何验收经验"
+  default_prompt: "使用 $blender-game-lowpoly-cage，根据参考图或现有高模制作符合指定面数预算的游戏低模及匹配烘焙封套，并验证导出。"

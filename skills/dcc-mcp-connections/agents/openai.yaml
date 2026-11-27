@@ -1,0 +1,4 @@
+interface:
+  display_name: "DCC MCP Connections"
+  short_description: "Validate Maya, SP, Toolbag, Blender, ZBrush MCP"
+  default_prompt: "Use $dcc-mcp-connections to start and validate the relevant DCC MCP connection."

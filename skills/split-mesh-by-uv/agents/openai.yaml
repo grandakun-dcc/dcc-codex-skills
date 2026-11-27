@@ -1,0 +1,3 @@
+interface:
+  display_name: "Split Mesh by UV Island"
+  short_description: "Export UV islands as FBX and a Blender comparison"
