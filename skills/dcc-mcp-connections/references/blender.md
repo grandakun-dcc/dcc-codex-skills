@@ -3,7 +3,8 @@
 ## Architecture
 
 - The MCP package can be running while Blender is absent.
-- The common add-on socket is loopback port `9876`; confirm it from the installed version.
+- The upstream default add-on socket is loopback port `9876`. When Blender and ZBrush MCP are installed together, reserve `9876` for ZBrush and use `9877` for Blender.
+- Set the Blender add-on panel port and the MCP server `--port` argument or `BLENDER_PORT` environment variable to the same value.
 - A connection error means the Blender add-on socket is unavailable, not necessarily that the MCP package is unregistered.
 
 Locate Blender from an existing process, registered installation, `Get-Command`, or an explicit user-provided path. Do not assume a particular Blender version or installation directory.
@@ -16,7 +17,7 @@ Use the package-supported setup command for the pinned version, commonly:
 uvx mcp-for-blender setup
 ```
 
-Confirm the command from the installed package before running it. The add-on normally depends on Blender's GUI main thread, so start a regular Blender process in the background or minimized rather than assuming true `--background` mode will host the socket.
+Confirm the command from the installed package before running it. For a shared Blender/ZBrush installation, register the server with `--port 9877`, then set the Blender N-panel port to `9877` before connecting. The add-on normally depends on Blender's GUI main thread, so start a regular Blender process in the background or minimized rather than assuming true `--background` mode will host the socket.
 
 ## Handshake
 
