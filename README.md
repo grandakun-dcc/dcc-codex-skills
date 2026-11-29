@@ -6,7 +6,7 @@ Public Codex skills for DCC MCP connection diagnostics and reusable 3D productio
 
 | Skill | Purpose |
 |---|---|
-| `dcc-mcp-connections` | Start, diagnose, and validate Maya, Substance Painter, Marmoset Toolbag, Blender, and ZBrush MCP connections. |
+| `dcc-mcp-connections` | Start, diagnose, and validate Maya, Photoshop, Substance Painter, Marmoset Toolbag, Blender, and ZBrush MCP connections. |
 | `marmoset-quick-bake` | Bake normal, AO, and alpha maps through Marmoset Toolbag MCP. |
 | `split-mesh-by-uv` | Split Maya meshes by UV island and create Blender comparison outputs. |
 | `blender-game-lowpoly-cage` | Produce and validate game low-poly meshes, UVs, and matching bake cages in Blender. |
@@ -18,7 +18,7 @@ Install one or more skills with Codex's built-in skill installer:
 ```powershell
 python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" `
   --repo grandakun-dcc/dcc-codex-skills `
-  --ref v1.0.0 `
+  --ref v1.0.2 `
   --path skills/dcc-mcp-connections skills/marmoset-quick-bake
 ```
 

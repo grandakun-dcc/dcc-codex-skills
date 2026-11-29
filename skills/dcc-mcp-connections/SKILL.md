@@ -1,11 +1,11 @@
 ---
 name: dcc-mcp-connections
-description: Use when connecting to, starting, diagnosing, repairing, validating, or calling Maya, Substance 3D Painter, Marmoset Toolbag, Blender, or ZBrush MCP integrations on Windows, especially when a registered MCP server cannot reach the live DCC runtime.
+description: Use when connecting to, starting, diagnosing, repairing, validating, or calling Maya, Photoshop, Substance 3D Painter, Marmoset Toolbag, Blender, or ZBrush MCP integrations on Windows, especially when a registered MCP server cannot reach the live DCC runtime.
 ---
 
 # DCC MCP Connections
 
-Read this file completely before a Maya, Substance Painter, Marmoset Toolbag, Blender, or ZBrush MCP call. Then read only the reference for the DCC being used.
+Read this file completely before a Maya, Photoshop, Substance Painter, Marmoset Toolbag, Blender, or ZBrush MCP call. Then read only the reference for the DCC being used.
 
 ## Core Model
 
@@ -25,6 +25,7 @@ Do not ask the user to click a connect button before checking the repository-sup
 ## Routing
 
 - Maya MCP: read [references/maya.md](references/maya.md).
+- Photoshop or PS MCP: read [references/photoshop.md](references/photoshop.md).
 - Substance 3D Painter or SP MCP: read [references/substance-painter.md](references/substance-painter.md).
 - Marmoset Toolbag, Toolbag, or 八猴 MCP: read [references/marmoset-toolbag.md](references/marmoset-toolbag.md).
 - Blender MCP: read [references/blender.md](references/blender.md).
