@@ -3,7 +3,7 @@
 ## Architecture
 
 - The MCP package can be running while Blender is absent.
-- Standalone Blender uses loopback port `9876`. When installing both applications, reserve `127.0.0.1:9876` for ZBrush and use `127.0.0.1:9877` for Blender.
+- Keep Blender on its upstream loopback port `127.0.0.1:9876`, including when [ZBrush](zbrush.md) is installed. Grandakun ZBrush v0.2.0 uses `127.0.0.1:9877`.
 - Match the add-on preferences **Bind Address** and scene panel port to the server's `--host` and `--port` (or `BLENDER_HOST` and `BLENDER_PORT`). Leave remote connections disabled.
 - A connection error means the Blender add-on socket is unavailable, not necessarily that the MCP package is unregistered.
 
@@ -17,9 +17,9 @@ Use the package-supported setup command for the pinned version, commonly:
 uvx mcp-for-blender setup
 ```
 
-Check the installed version and follow the [catalog deployment steps](https://github.com/grandakun-dcc/dcc-mcp-catalog#blender-and-zbrush). When ZBrush is also installed, set the Blender panel port to `9877` and use `--host 127.0.0.1 --port 9877`. Restart the listener and reload the MCP client after changes. Start a regular Blender process minimized because the add-on uses the GUI main thread.
+Check the installed version and follow the [catalog deployment steps](https://github.com/grandakun-dcc/dcc-mcp-catalog#blender-and-zbrush). For the default configuration, set the Blender panel port to `9876` and use `--host 127.0.0.1 --port 9876`. Check for old scene overrides and move older ZBrush installations off this port before switching. Restart the listener and reload the MCP client after changes. Start a regular Blender process minimized because the add-on uses the GUI main thread.
 
-Check for a saved scene port and confirm which process owns the actual listener. Stop on a wildcard listener or an unexpected owner. If `9877` is occupied, choose another free port distinct from ZBrush and match both sides. Never patch the add-on source or enable remote access to resolve a collision.
+Check for a saved scene port and confirm which process owns the actual listener. Stop on a wildcard listener or an unexpected owner. If `9876` is occupied, identify the owner before changing either application. Preserve an intentional custom port when both ends agree. Never patch the add-on source or enable remote access to resolve a collision.
 
 ## Handshake
 

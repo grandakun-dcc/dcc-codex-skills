@@ -3,7 +3,7 @@
 ## Architecture
 
 - The stdio server communicates with the ZBrush-side Python bridge over TCP loopback.
-- Keep the default ZBrush bridge at `127.0.0.1:9876`. When both applications are installed, configure [Blender](blender.md) on a separate port, normally `127.0.0.1:9877`.
+- Grandakun v0.2.0 defaults to `127.0.0.1:9877` with or without [Blender](blender.md). Blender keeps `127.0.0.1:9876`. Earlier ZBrush versions used 9876. Verify both versions and any overrides before connecting.
 - Match `ZBRUSH_BRIDGE_HOST` to `DCC_MCP_ZBRUSH_SOCKET_HOST`. Confirm the listener belongs to ZBrush before sending commands.
 - `ZBRUSH_BRIDGE_PORT` on the MCP server and `DCC_MCP_ZBRUSH_SOCKET_PORT` in the ZBrush-side bridge must resolve to the same port.
 - The stable command entry is `zbrush-mcp serve` after repository installation.
@@ -12,9 +12,9 @@ Locate `zbrush-mcp` with `Get-Command` or the MCP client configuration. Do not a
 
 ## Start the Runtime
 
-1. Start ZBrush with Python plugin support.
-2. Confirm the repository bridge files are installed in the active ZBrush Python plugin directory and loaded.
-3. Run `zbrush-mcp doctor`; it is read-only and checks bridge reachability.
+1. For an upgrade, back up the plugin files and follow the [installation guide](https://github.com/grandakun-dcc/zbrush-mcp/tree/v0.2.0). Update the server and the bundled `dcc_mcp_zbrush_socket_bridge.py` together. Preserve existing `init.py` content and a single bootstrap block.
+2. Check both port overrides before starting ZBrush with Python plugin support. Remove stale overrides or set both sides to the same free port. Restart ZBrush and reload the MCP client after changes. The MCP server environment cannot set variables in a running ZBrush process.
+3. Check the listener owner. Run `zbrush-mcp doctor --port 9877` for the default deployment or pass the verified custom port. A successful check proves TCP reachability only.
 
 ## Handshake
 
