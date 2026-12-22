@@ -18,7 +18,7 @@ Install one or more skills with Codex's built-in skill installer:
 ```powershell
 python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" `
   --repo grandakun-dcc/dcc-codex-skills `
-  --ref v1.0.3 `
+  --ref v1.0.4 `
   --path skills/dcc-mcp-connections skills/marmoset-quick-bake
 ```
 

@@ -3,7 +3,7 @@
 ## Architecture
 
 - The stdio server communicates with the ZBrush-side Python bridge over TCP loopback.
-- Keep the default ZBrush bridge at `127.0.0.1:9876`. For new shared installations, configure [Blender](blender.md) on `127.0.0.2:9876`. Preserve working custom settings.
+- Keep the default ZBrush bridge at `127.0.0.1:9876`. When both applications are installed, configure [Blender](blender.md) on a separate port, normally `127.0.0.1:9877`.
 - Match `ZBRUSH_BRIDGE_HOST` to `DCC_MCP_ZBRUSH_SOCKET_HOST`. Confirm the listener belongs to ZBrush before sending commands.
 - `ZBRUSH_BRIDGE_PORT` on the MCP server and `DCC_MCP_ZBRUSH_SOCKET_PORT` in the ZBrush-side bridge must resolve to the same port.
 - The stable command entry is `zbrush-mcp serve` after repository installation.
