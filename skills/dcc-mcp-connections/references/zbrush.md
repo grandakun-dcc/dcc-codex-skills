@@ -3,7 +3,8 @@
 ## Architecture
 
 - The stdio server communicates with the ZBrush-side Python bridge over TCP loopback.
-- The default bridge port is `9876`. Keep ZBrush on `9876` when Blender is also installed, and move Blender to `9877`.
+- Keep the default ZBrush bridge at `127.0.0.1:9876`. For new shared installations, configure [Blender](blender.md) on `127.0.0.2:9876`. Preserve working custom settings.
+- Match `ZBRUSH_BRIDGE_HOST` to `DCC_MCP_ZBRUSH_SOCKET_HOST`. Confirm the listener belongs to ZBrush before sending commands.
 - `ZBRUSH_BRIDGE_PORT` on the MCP server and `DCC_MCP_ZBRUSH_SOCKET_PORT` in the ZBrush-side bridge must resolve to the same port.
 - The stable command entry is `zbrush-mcp serve` after repository installation.
 
@@ -17,7 +18,7 @@ Locate `zbrush-mcp` with `Get-Command` or the MCP client configuration. Do not a
 
 ## Handshake
 
-1. Call `zbrush_session` and require a live, non-busy session result.
+1. Call `zbrush_session` and require a live, non-busy session with the expected process ID and socket endpoint.
 2. Call `zbrush_scene` or `zbrush_stats` and require data from the expected document or active subtool.
 
 Do not use destructive smoke tests merely to prove connectivity. If the bridge reports busy or a timeout, inspect ZBrush for modal dialogs or a still-running request before retrying.

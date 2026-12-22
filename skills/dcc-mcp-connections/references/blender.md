@@ -3,8 +3,8 @@
 ## Architecture
 
 - The MCP package can be running while Blender is absent.
-- The upstream default add-on socket is loopback port `9876`. When Blender and ZBrush MCP are installed together, reserve `9876` for ZBrush and use `9877` for Blender.
-- Set the Blender add-on panel port and the MCP server `--port` argument or `BLENDER_PORT` environment variable to the same value.
+- Standalone Blender uses loopback port `9876`. On a new shared installation, keep ZBrush at `127.0.0.1:9876` and use `127.0.0.2:9876` for Blender. Respect an existing verified custom pair.
+- Match the add-on preferences **Bind Address** and scene panel port to the server's `--host` and `--port` (or `BLENDER_HOST` and `BLENDER_PORT`). Leave remote connections disabled.
 - A connection error means the Blender add-on socket is unavailable, not necessarily that the MCP package is unregistered.
 
 Locate Blender from an existing process, registered installation, `Get-Command`, or an explicit user-provided path. Do not assume a particular Blender version or installation directory.
@@ -17,7 +17,9 @@ Use the package-supported setup command for the pinned version, commonly:
 uvx mcp-for-blender setup
 ```
 
-Confirm the command from the installed package before running it. For a shared Blender/ZBrush installation, register the server with `--port 9877`, then set the Blender N-panel port to `9877` before connecting. The add-on normally depends on Blender's GUI main thread, so start a regular Blender process in the background or minimized rather than assuming true `--background` mode will host the socket.
+Check the installed version and follow the [catalog deployment steps](https://github.com/grandakun-dcc/dcc-mcp-catalog#blender-and-zbrush). For the shared plan use `--host 127.0.0.2 --port 9876`. Restart the listener and reload the MCP client after changes. Start a regular Blender process minimized because the add-on uses the GUI main thread.
+
+Check for a saved scene port and confirm which process owns the actual listener. Stop on a wildcard listener, an unexpected owner or an unsupported address. Use an explicitly agreed free port on both sides if a separate loopback address is unavailable. Never patch the add-on source or enable remote access to resolve a collision.
 
 ## Handshake
 
