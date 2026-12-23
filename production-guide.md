@@ -6,6 +6,6 @@
 
 ## 发现与依赖
 
-[索引](README.md)只做导航。安装时选择包含 SKILL.md 的完整目录，保留 agents、references、assets 与 scripts。agents/openai.yaml 提供示例，agents/dcc-3d.json 记录本能力的版本、关键词、必需和可选调用。按需读 agents/resources.json 中的指定资料，execution_requires 仅在实际执行时必读。project_tools 表示条件性环境要求。资料引用不等于执行请求，缺项及时报告。
+[索引](README.md)只做导航。安装时选择包含 SKILL.md 的完整目录，保留 agents、references、assets 与 scripts。agents/openai.yaml 提供示例，agents/dcc-3d.json 记录本能力的版本、关键词、必需和可选调用。先读该项 SKILL.md 中与任务相关的链接。agents/resources.json 是可选清单。没有这份清单时，沿入口直链读取资料即可。有清单时，按 read_on_demand 选择资料，execution_requires 仅在实际执行时必读，project_tools 表示条件性环境要求。引用资料不自动启动另外一项技能。已声明的依赖或指定文件缺失时，明确指出受影响的步骤。
 
 一项经验先作为附属资料记录输入、现象、实测、修复与反例。可独立复现再开放入口。按命中条件、排除场景、参数与回收证据验证后接入工作流。归档不直接发布，发布后再验证独立安装。
