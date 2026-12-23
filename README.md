@@ -16,11 +16,14 @@ Public Codex skills for DCC MCP connection diagnostics and reusable 3D productio
 
 ## Install
 
-以下目录适用于本地重构版。待此版发布后，将 $ReleaseTag 设为包含该目录结构的正式标签，再使用下列命令。历史标签请按该版本的说明安装。CC Switch 在仓库页按入口选择安装，目标只选 Codex。先核对来源，目录已经占用时不要覆盖。开发工作副本和发布副本每次只选其中一份。
+集合版本 `v2.0.0` 包含 5 个可独立使用的技能。安装路径从 `skills/<名称>` 迁移到上表列出的 `skills/dcc-3d/` 目录。使用旧版时请按对应标签的目录安装。
+
+需要独立入口时，可在 CC Switch 的仓库页选择单项，或运行下面的命令。已有工作副本由统一入口读取时，跳过直接安装，避免同名技能重复出现。升级前先核对本地修改。
 
 Install one or more skills with Codex's built-in skill installer:
 
 ```powershell
+$ReleaseTag = 'v2.0.0'
 python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" `
   --repo grandakun-dcc/dcc-codex-skills `
   --ref $ReleaseTag `
