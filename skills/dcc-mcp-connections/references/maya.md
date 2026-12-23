@@ -10,7 +10,7 @@ Use the installed MCP client configuration, `Get-Command maya-mcp`, or the activ
 
 ## Start the Runtime
 
-Open Maya and run the complete `scripts/enable_commandport.py` supplied by the installed Maya MCP version in Maya's Python Script Editor. Reuse its Maya-version compatibility handling instead of constructing an ad-hoc command port.
+Reuse the current session. If startup is required, verify a non-elevated user context before launching Maya, mayabatch or mayapy. For a missing command port, run the complete `scripts/enable_commandport.py` supplied by the installed Maya MCP version in Maya's Python Script Editor. Reuse its Maya-version compatibility handling instead of constructing an ad-hoc command port.
 
 Maya GUI is the normal supported runtime. Use `mayapy` only when the installed repository explicitly provides and documents a headless launcher for that version; license checkout and GUI-only operations can still make headless execution unsuitable.
 

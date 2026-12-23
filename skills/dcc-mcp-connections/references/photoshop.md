@@ -3,7 +3,8 @@
 ## Architecture
 
 Use the standalone `photoshop` MCP entry. The built Node.js server runs
-`dcc-mcp-photoshop/dist/index.js` over stdio. Windows uses Photoshop COM.
+`photoshop-mcp-imt/dist/index.js` over stdio. Windows uses Photoshop COM.
+The npm package name remains `dcc-mcp-photoshop`. Keep one active entry.
 The optional UXP panel supports operations that require UXP.
 
 ## Start and diagnose

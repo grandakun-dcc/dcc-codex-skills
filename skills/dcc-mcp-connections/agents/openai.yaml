@@ -1,4 +1,4 @@
 interface:
   display_name: "DCC MCP Connections"
-  short_description: "Validate DCC MCP connections across six hosts"
-  default_prompt: "Use $dcc-mcp-connections to start and validate the relevant DCC MCP connection."
+  short_description: "Choose, deploy and verify DCC MCP tools by task"
+  default_prompt: "Use $dcc-mcp-connections to choose the smallest compatible set of DCCs, reuse or deploy the required MCP tools within scope and verify the target session."

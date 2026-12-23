@@ -1,5 +1,7 @@
 # ZBrush MCP
 
+Use this deployment only with ZBrush 2026 or later. Verify the host version before installing, starting or calling the bridge.
+
 ## Architecture
 
 - The stdio server communicates with the ZBrush-side Python bridge over TCP loopback.
