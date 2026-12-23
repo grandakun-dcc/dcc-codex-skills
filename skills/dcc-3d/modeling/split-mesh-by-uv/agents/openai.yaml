@@ -1,0 +1,4 @@
+interface:
+  display_name: "Split Mesh by UV Island"
+  short_description: "Export UV islands as FBX and a Blender comparison"
+  default_prompt: "使用 $split-mesh-by-uv，把指定网格按 UV 岛拆为独立对象，在副本上复核拆分前后差异。"

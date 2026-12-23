@@ -1,0 +1,4 @@
+interface:
+  display_name: "三维模型对照与返修"
+  short_description: "按参考定位造型、装配和材质偏差，选择最小改动并复验相邻部件"
+  default_prompt: "使用 $dcc-model-review，对照参考图检查模型的轮廓与接触关系，给出最小返修建议。"

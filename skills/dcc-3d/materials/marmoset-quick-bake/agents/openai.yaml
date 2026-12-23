@@ -1,0 +1,4 @@
+interface:
+  display_name: "Toolbag 烘焙"
+  short_description: "核对低模、高模和烘焙笼的配对及输出设置，报告缺项。"
+  default_prompt: "使用 $marmoset-quick-bake，核对低模、高模和烘焙笼的配对及输出设置，报告缺项。"

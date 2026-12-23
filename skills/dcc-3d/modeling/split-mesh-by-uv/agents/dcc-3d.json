@@ -1,0 +1,13 @@
+{
+  "name": "split-mesh-by-uv",
+  "owner": "三维制作",
+  "version": "1.0.0",
+  "status": "integrated",
+  "auto_route": true,
+  "keywords": [
+    "按岛拆件",
+    "网格拆分"
+  ],
+  "dependencies": [],
+  "optional_dependencies": []
+}

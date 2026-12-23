@@ -1,0 +1,13 @@
+{
+  "name": "dcc-model-review",
+  "owner": "三维制作",
+  "version": "1.0.0",
+  "status": "integrated",
+  "auto_route": true,
+  "keywords": [
+    "模型复核",
+    "灰模审查"
+  ],
+  "dependencies": [],
+  "optional_dependencies": []
+}

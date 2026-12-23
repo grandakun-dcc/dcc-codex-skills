@@ -1,0 +1,13 @@
+{
+  "name": "dcc-mcp-connections",
+  "owner": "三维制作",
+  "version": "1.0.0",
+  "status": "integrated",
+  "auto_route": true,
+  "keywords": [
+    "软件连接",
+    "DCC连接"
+  ],
+  "dependencies": [],
+  "optional_dependencies": []
+}

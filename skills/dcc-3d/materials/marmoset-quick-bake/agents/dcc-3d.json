@@ -1,0 +1,13 @@
+{
+  "name": "marmoset-quick-bake",
+  "owner": "三维制作",
+  "version": "1.0.0",
+  "status": "integrated",
+  "auto_route": true,
+  "keywords": [
+    "八猴烘焙",
+    "快速烘焙"
+  ],
+  "dependencies": [],
+  "optional_dependencies": []
+}
