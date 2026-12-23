@@ -23,6 +23,17 @@ def overlap_candidates(vertices, triangles):
     return count, samples
 
 
+def isolated_vertex_count(mesh):
+    # Loose edges still have endpoints. Mark every endpoint before counting untouched vertices.
+    if not mesh.edges:
+        return len(mesh.vertices)
+    connected = np.zeros(len(mesh.vertices), dtype=bool)
+    ends = np.empty(len(mesh.edges) * 2, dtype=np.int32)
+    mesh.edges.foreach_get("vertices", ends)
+    connected[ends] = True
+    return len(mesh.vertices) - int(np.count_nonzero(connected))
+
+
 def measure(obj, mesh, closed, require_uv, self_overlap=False):
     result = dict(object=obj.name, vertices=len(mesh.vertices), faces=len(mesh.polygons))
     issues = []
@@ -72,10 +83,11 @@ def measure(obj, mesh, closed, require_uv, self_overlap=False):
             winding[edge] += 1 if verts[i] < verts[(i + 1) % len(verts)] else -1
     del seen
     result.update(repeated_vertices=repeated, duplicate_face_sets=duplicates,
+                  isolated_vertices=isolated_vertex_count(mesh),
                   loose_edges=uses.count(0), boundary_edges=uses.count(1),
                   edges_over_two=sum(c > 2 for c in uses),
                   winding_conflicts=sum(c == 2 and w != 0 for c, w in zip(uses, winding)))
-    for field in ("repeated_vertices", "duplicate_face_sets", "loose_edges",
+    for field in ("repeated_vertices", "duplicate_face_sets", "isolated_vertices", "loose_edges",
                   "edges_over_two", "winding_conflicts"):
         if result[field]:
             issues.append(field)
