@@ -1,12 +1,14 @@
 {
   "name": "blender-game-lowpoly-cage",
   "owner": "三维制作",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "integrated",
   "auto_route": true,
   "keywords": [
     "低模笼子",
-    "烘焙笼"
+    "烘焙笼",
+    "角色低模布线",
+    "均衡线"
   ],
   "dependencies": [],
   "optional_dependencies": [

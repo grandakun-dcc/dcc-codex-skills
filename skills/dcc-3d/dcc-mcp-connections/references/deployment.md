@@ -1,10 +1,12 @@
 # Deploy a selected integration
 
-Use the [catalog snapshot](https://github.com/grandakun-dcc/dcc-mcp-catalog/tree/74b0d7bf802779f333d4533f50d37c87c3d7554d)
+Use the [catalog snapshot](https://github.com/grandakun-dcc/dcc-mcp-catalog/tree/ba22439d1d9258d7f3ecf74a2e1fcc4fe86bce37)
 unless the project pins a different tested revision. Read `catalog/servers.yaml`
 and `catalog/releases.lock.yaml` together. Treat the catalog commit, component
 commit and package version as separate identifiers. Use the locked forks.
 Do not upgrade a working client merely because a development branch advanced.
+
+Use the [live version index](https://github.com/grandakun-dcc/dcc-mcp-catalog/blob/main/docs/versions.md) to compare revisions. Only for an explicitly selected candidate, pass `-Candidate` to both bootstrap and doctor. Keep the default lock otherwise.
 
 ## Plan and check
 
