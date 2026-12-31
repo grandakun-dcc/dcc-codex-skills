@@ -1,6 +1,6 @@
 # Deploy a selected integration
 
-Use the [catalog snapshot](https://github.com/grandakun-dcc/dcc-mcp-catalog/tree/ee3047d76996fb5e8cf76b520531049dab25c9fe)
+Use the [catalog snapshot](https://github.com/grandakun-dcc/dcc-mcp-catalog/tree/74b0d7bf802779f333d4533f50d37c87c3d7554d)
 unless the project pins a different tested revision. Read `catalog/servers.yaml`
 and `catalog/releases.lock.yaml` together. Treat the catalog commit, component
 commit and package version as separate identifiers. Use the locked forks.

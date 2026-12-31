@@ -1,0 +1,73 @@
+name: Verify and release skills
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VISIBILITY: ${{ github.event.repository.visibility }}
+        run: |
+          set -eu
+          test "$VISIBILITY" = 'public'
+          python -m pip install -q 'PyYAML>=6,<7'
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            'repos/grandakun-dcc/dcc-mcp-catalog/contents/scripts/check_skills.py?ref=74b0d7bf802779f333d4533f50d37c87c3d7554d' > "$RUNNER_TEMP/check_skills.py"
+          python -I "$RUNNER_TEMP/check_skills.py" "$VISIBILITY"
+          echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    permissions:
+      contents: write
+    concurrency: skill-release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.check.outputs.version }}
+        run: |
+          set -eu
+          repo="$GITHUB_REPOSITORY"
+          name="${repo#*/}"
+          current=$(gh api "repos/$repo/releases/latest" --jq .tag_name)
+          if [ "$TAG" = "$current" ]; then
+            if [ "$(gh api "repos/$repo/commits/$TAG" --jq .sha)" != "$GITHUB_SHA" ]; then
+              echo "::warning::Unreleased commits on main. Bump VERSION and update README when ready."
+            fi
+            exit 0
+          fi
+          test "$(printf '%s\n' "$current" "$TAG" | sort -V | tail -1)" = "$TAG"
+          test "$(gh api "repos/$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          zip="$name-$TAG.zip"
+          git archive --format=zip --prefix="$name/" -o "$zip" HEAD -- . ':(exclude).github'
+          sha256sum "$zip" > SHA256SUMS.txt
+          unzip -tq "$zip"
+          gh release create "$TAG" "$zip" SHA256SUMS.txt --target "$GITHUB_SHA" \
+            --title "$name $TAG" --generate-notes --notes "完整技能集合与 SHA-256 校验文件。安装方法见对应标签下的 README。"
+          test "$(gh api "repos/$repo/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$repo/releases/latest" --jq .tag_name)" = "$TAG"
+          gh release download "$TAG" --dir "$RUNNER_TEMP/readback" -p "$zip" -p SHA256SUMS.txt
+          cmp SHA256SUMS.txt "$RUNNER_TEMP/readback/SHA256SUMS.txt"
+          (cd "$RUNNER_TEMP/readback" && sha256sum -c SHA256SUMS.txt)
