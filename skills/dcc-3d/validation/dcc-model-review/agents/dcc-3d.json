@@ -1,12 +1,22 @@
 {
   "name": "dcc-model-review",
   "owner": "三维制作",
-  "version": "1.0.1",
+  "version": "1.4.0",
   "status": "integrated",
   "auto_route": true,
   "keywords": [
     "模型复核",
-    "灰模审查"
+    "灰模审查",
+    "低模线框",
+    "绑定布线",
+    "关节环线",
+    "网格密度",
+    "横平竖直",
+    "结构线",
+    "小三角",
+    "布线均匀",
+    "等距",
+    "边流"
   ],
   "dependencies": [],
   "optional_dependencies": []

@@ -9,5 +9,7 @@
     "烘焙笼"
   ],
   "dependencies": [],
-  "optional_dependencies": []
+  "optional_dependencies": [
+    "dcc-model-review"
+  ]
 }
